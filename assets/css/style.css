@@ -1,0 +1,1494 @@
+/* ========================================
+   01. COLOUR PALETTE AND VARIABLES
+========================================= */
+:root {
+    --ink: #142d3d;
+    --navy: #091d32;
+    --deep: #07182a;
+    --gold: #d8aa56;
+    --text: #445867;
+    --light: #f2f5f5;
+    --line: #dce3e5;
+    --white: #fff;
+}
+
+/* ========================================
+   02. GLOBAL STYLES AND ACCESSIBILITY
+========================================= */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+}
+
+body {
+    margin: 0;
+    font: 16px/1.6 "Inter","Segoe UI",Arial,sans-serif;
+    background: #fff;
+    color: var(--ink);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,input,select {
+    font: inherit;
+}
+
+button,a,input,select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible {
+    outline: 3px solid #dcad52;
+    outline-offset: 4px;
+}
+
+.wrap {
+    max-width: 1320px;
+    margin: auto;
+    padding: 0 6%;
+}
+
+/* ========================================
+   03. HEADER AND NAVIGATION
+========================================= */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: white;
+    box-shadow: 0 1px 0 #102d4110;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 86px;
+    gap: 28px;
+}
+
+.brand {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.brand-sub {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .17em;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.brand-sub b {
+    color: #a2742f;
+}
+
+.mark {
+    position: relative;
+    display: block;
+    width: 46px;
+    height: 46px;
+    flex: none;
+}
+
+.planet {
+    position: absolute;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    width: 31px;
+    height: 31px;
+    left: 8px;
+    top: 8px;
+    background: linear-gradient(140deg,transparent 52%,#d0a356 53%,#d0a356 59%,transparent 60%);
+}
+
+.orbit {
+    position: absolute;
+    border: 1.8px solid #b98a3e;
+    border-radius: 50%;
+    height: 18px;
+    width: 47px;
+    top: 14px;
+    left: 0;
+    transform: rotate(-37deg);
+}
+
+.star {
+    position: absolute;
+    background: #d1a458;
+    border: 2px solid white;
+    width: 9px;
+    height: 9px;
+    right: 3px;
+    top: 3px;
+    border-radius: 50%;
+}
+
+.nav nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.nav nav a:not(.nav-register):hover {
+    color: #a97727;
+}
+
+.nav-register {
+    background: var(--navy);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+}
+
+.nav-register:hover {
+    background: #28455b;
+}
+
+.menu {
+    display: none;
+}
+
+/* ========================================
+   04. HOMEPAGE HERO SECTION
+========================================= */
+.hero {
+    position: relative;
+    isolation: isolate;
+    background: #091b2d;
+    color: white;
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: linear-gradient(90deg,#061728 0%,#061728db 29%,#06172866 58%,#06172810 95%),url("../images/hero.webp");
+    background-position: center,right center;
+    background-size: cover;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg,#0617288c,transparent 30%);
+    z-index: -1;
+}
+
+.hero-content {
+    width: 100%;
+    padding-top: 75px;
+    padding-bottom: 114px;
+}
+
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: .15em;
+    font-weight: 750;
+    margin: 0 0 22px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #8d6225;
+}
+
+.eyebrow span {
+    width: 29px;
+    height: 2px;
+    background: currentColor;
+    display: inline-block;
+}
+
+.gold {
+    color: #e6bd77;
+}
+
+.hero h1 {
+    font-family: Georgia,"Times New Roman",serif;
+    letter-spacing: -.045em;
+    font-size: clamp(58px,6.8vw,102px);
+    font-weight: 400;
+    line-height: .99;
+    margin: 0 0 28px;
+    max-width: 900px;
+}
+
+.accent {
+    color: #e1b56d;
+}
+
+.hero-intro {
+    font-size: 19px;
+    color: #d8e2ea;
+    max-width: 570px;
+    line-height: 1.65;
+    margin: 0 0 28px;
+}
+
+.hero-date {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+    margin: 0 0 30px;
+}
+
+.calendar-icon {
+    font-size: 34px;
+    color: #efc47a;
+    line-height: 1;
+}
+
+.hero-date strong {
+    font-size: 21px;
+    font-weight: 650;
+}
+
+.hero-date small {
+    display: block;
+    color: #bac9d3;
+    font-size: 14px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    padding: 13px 25px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    min-height: 50px;
+    border: 1px solid transparent;
+    font-size: 15px;
+    transition: background .18s,color .18s;
+}
+
+.primary {
+    background: #dfb36c;
+    color: #10283a;
+}
+
+.primary:hover {
+    background: #edc986;
+}
+
+.outline {
+    color: white;
+    border-color: #ffffff80;
+    background: transparent;
+}
+
+.outline:hover {
+    background: #ffffff1b;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    border-top: 1px solid #ffffff28;
+    background: #0b20345c;
+}
+
+.bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: #e4edf4;
+}
+
+.bottom-inner span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.bottom-inner i {
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+}
+
+/* ========================================
+   05. SHARED SECTION STYLES
+========================================= */
+.section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+}
+
+.section h2,.venue h2 {
+    font: 400 clamp(37px,4.3vw,58px)/1.12 Georgia,"Times New Roman",serif;
+    letter-spacing: -.035em;
+    margin: 0 0 20px;
+}
+
+/* ========================================
+   06. ABOUT PAGE
+========================================= */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    gap: 34px 8%;
+    align-items: start;
+}
+
+.lead {
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--ink);
+    font-weight: 500;
+    margin: 0 0 17px;
+}
+
+p {
+    margin-top: 0;
+    color: var(--text);
+}
+
+.note {
+    font-size: 14px;
+    color: #72818a;
+    margin-bottom: 0;
+}
+
+.themes {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    border-top: 1px solid var(--line);
+    margin-top: 8px;
+}
+
+.themes article {
+    padding: 30px 26px 0 0;
+}
+
+.themes article+article {
+    padding-left: 32px;
+    border-left: 1px solid var(--line);
+}
+
+.topic-icon {
+    color: #a47733;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.themes h3,.session h3 {
+    font-size: 20px;
+    margin: 0 0 8px;
+    line-height: 1.3;
+}
+
+.themes p,.session p {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* ========================================
+   07. PROGRAMME PAGE
+========================================= */
+.programme {
+    background: var(--light);
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 32px;
+}
+
+.section-head h2 {
+    margin: 0;
+    max-width: 750px;
+}
+
+.section-aside {
+    max-width: 340px;
+    margin: 0;
+    font-size: 15px;
+}
+
+.daytabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    border-bottom: 2px solid var(--navy);
+    margin-bottom: 4px;
+}
+
+.daytabs button {
+    background: #e5eaec;
+    border: 0;
+    color: #425666;
+    padding: 18px 24px;
+    text-align: left;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 5px 5px 0 0;
+}
+
+.daytabs button span {
+    display: block;
+    color: #6e7e85;
+    font-size: 12px;
+    letter-spacing: .12em;
+    margin-bottom: 3px;
+}
+
+.daytabs button.active {
+    background: var(--navy);
+    color: white;
+}
+
+.daytabs button.active span {
+    color: var(--gold);
+}
+
+.session {
+    display: grid;
+    grid-template-columns: 115px 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 26px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+.session-time {
+    color: #647783;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.session h3 {
+    margin-bottom: 4px;
+}
+
+.session-type {
+    color: #8b622b;
+    background: #f5ebd8;
+    padding: 5px 12px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* ========================================
+   08. SPONSORS AND PARTNERS
+========================================= */
+.partner-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+}
+
+.partner-grid>div {
+    border: 1px solid var(--line);
+    min-height: 180px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #f9fafb;
+}
+
+.partner-symbol {
+    font-size: 29px;
+    color: #a4aeb7;
+    margin-bottom: 9px;
+}
+
+.partner-grid strong {
+    font-size: 18px;
+}
+
+.partner-grid small {
+    font-size: 14px;
+    color: #647783;
+    margin-top: 6px;
+}
+
+/* ========================================
+   09. ORIGINAL VENUE COMPONENTS
+========================================= */
+.venue {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    color: white;
+    background: var(--navy);
+}
+
+.venue-visual {
+    min-height: 400px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+    background: #102b40 radial-gradient(ellipse at center,#35566c,#112a40 60%,#0b2035);
+}
+
+.venue-rings {
+    position: absolute;
+    height: 300px;
+    width: 300px;
+    border: 1px solid #d8aa5670;
+    border-radius: 50%;
+    box-shadow: 0 0 0 25px #d8aa5611,0 0 0 55px #d8aa5610,0 0 0 85px #d8aa5609,0 0 0 120px #d8aa5605;
+    transform: rotate(-30deg) scaleX(1.2);
+}
+
+.venue-mark {
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+    letter-spacing: .25em;
+    color: #f0d09c;
+    font-size: 18px;
+}
+
+.venue-mark strong {
+    font: 400 76px/1.15 Georgia,serif;
+    letter-spacing: .04em;
+    color: #fff;
+}
+
+.venue-content {
+    max-width: 700px;
+    padding: 64px 12% 64px 9%;
+}
+
+.venue-content p {
+    color: #c7d4dd;
+}
+
+.venue-content .gold {
+    color: #e6bd77;
+}
+
+.venue-content dl {
+    margin: 24px 0 0;
+}
+
+.venue-content dl div {
+    border-top: 1px solid #ffffff25;
+    padding: 14px 0;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+.venue-content dt {
+    color: #c9d6df;
+}
+
+.venue-content dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 650;
+}
+
+/* ========================================
+   10. REGISTRATION AND FORM CONTROLS
+========================================= */
+.reg {
+    background: #f5f7f7;
+}
+
+.reg-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 8%;
+    align-items: start;
+}
+
+.reg-card {
+    background: white;
+    padding: 32px;
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 28px #091d320b;
+    border-radius: 6px;
+}
+
+.reg-card h3 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    line-height: 1.3;
+}
+
+.reg-card p {
+    font-size: 14px;
+}
+
+.state {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #8a632a;
+    margin-top: 13px;
+}
+
+.state span {
+    height: 9px;
+    width: 9px;
+    border-radius: 50%;
+    background: #b58b45;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 12px;
+}
+
+input,select {
+    display: block;
+    width: 100%;
+    border: 1px solid #ced9df;
+    background: #fff;
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: var(--ink);
+    margin-top: 4px;
+    height: 46px;
+    min-width: 0;
+}
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23445867' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 16px;
+    background-position: right 12px center;
+    padding-right: 32px;
+}
+
+.reg-card .btn {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.confirmation {
+    color: #246246;
+    background: #e7f3eb;
+    border: 1px solid #acd0b8;
+    border-radius: 4px;
+    margin: 15px 0 0;
+    padding: 10px;
+}
+
+/* ========================================
+   PARTNERS FOOTER
+======================================== */
+
+.partner-footer {
+    background-color: #ffffff;
+    border-top: 1px solid #dce3e5;
+    padding: 20px 4%;
+}
+
+/* Footer heading */
+.partner-footer-title {
+    margin: 0 0 16px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color:  #091d32;
+}
+
+/* Partner logo grid */
+.partner-footer-logos {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(12px, 2vw, 32px);
+    width: 100%;
+}
+
+/* Individual logo container */
+.partner-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+/* Partner images */
+.partner-logo img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 58px;
+    object-fit: contain;
+}
+
+/* Tablet responsiveness */
+@media (max-width: 850px) {
+    .partner-footer-logos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px 24px;
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+    .partner-footer-logos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .partner-logo img {
+        max-height: 52px;
+    }
+}
+
+/* ========================================
+   12. RESPONSIVE DESIGN AND REDUCED MOTION
+========================================= */
+@media (max-width:900px) {
+    .nav nav {
+        gap: 17px;
+    }
+
+    .brand {
+        font-size: 12px;
+    }
+
+    .brand-sub {
+        font-size: 10px;
+    }
+
+    .nav-register {
+        padding: 9px 13px;
+    }
+
+    .hero {
+        min-height: 590px;
+    }
+
+    .hero h1 {
+        font-size: clamp(55px,8vw,82px);
+    }
+
+    .venue-content {
+        padding: 48px 8%;
+    }
+
+    .venue-content dl div {
+        display: block;
+    }
+
+    .venue-content dd {
+        text-align: left;
+    }
+
+    .section {
+        padding-top: 62px;
+        padding-bottom: 62px;
+    }
+
+}
+
+@media (max-width:710px) {
+    .wrap {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .nav {
+        min-height: 72px;
+    }
+
+    .header nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px 6% 24px;
+        box-shadow: 0 15px 18px #0002;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .header nav.open {
+        display: flex;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        justify-content: center;
+        background: none;
+        border: 0;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+    }
+
+    .menu span {
+        height: 2px;
+        width: 25px;
+        background: var(--navy);
+    }
+
+    .nav-register {
+        text-align: center;
+    }
+
+    .hero {
+        min-height: 600px;
+    }
+
+    .hero-image {
+        background-position: center,66% center;
+        background-image: linear-gradient(90deg,#061728ea,#061728a0 75%,#06172870),url("../images/hero.webp");
+    }
+
+    .hero-content {
+        padding-top: 56px;
+        padding-bottom: 88px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px,10vw,72px);
+    }
+
+    .hero-intro {
+        font-size: 17px;
+    }
+
+    .hero-bottom .bottom-inner {
+        font-size: 10px;
+        letter-spacing: .06em;
+    }
+
+    .hero-bottom .bottom-inner span:last-child {
+        display: none;
+    }
+
+    .about,.reg-layout,.venue {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .themes {
+        grid-template-columns: 1fr;
+        margin-top: 0;
+    }
+
+    .themes article,.themes article+article {
+        padding: 20px 0;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+        display: block;
+    }
+
+    .section-aside {
+        margin-top: 16px;
+    }
+
+    .partner-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .partner-grid>div {
+        min-height: 125px;
+    }
+
+    .session {
+        padding: 18px 14px;
+        grid-template-columns: 1fr auto;
+        gap: 8px 12px;
+    }
+
+    .session-time {
+        grid-column: 1/-1;
+    }
+
+    .session h3 {
+        font-size: 17px;
+    }
+
+    .session p {
+        font-size: 14px;
+    }
+
+    .session-type {
+        font-size: 12px;
+        padding: 4px 7px;
+    }
+
+    .daytabs button {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .venue-visual {
+        min-height: 260px;
+    }
+
+    .venue-content {
+        padding: 40px 6%;
+    }
+
+    .reg-card {
+        padding: 23px;
+    }
+
+    .footer-main {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-date strong {
+        font-size: 19px;
+    }
+
+    .btn {
+        padding: 12px 18px;
+    }
+
+    .form-row {
+        gap: 10px;
+    }
+
+}
+
+@media (prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+}
+
+/* ========================================
+   SEPARATE PAGES AND CURRENT NAVIGATION STATE
+========================================= */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.home-page main {
+    display: flex;
+    flex-direction: column;
+}
+
+.home-page .hero {
+    flex: 1;
+}
+
+.nav nav a[aria-current="page"]:not(.nav-register) {
+    color: #966a29;
+    position: relative;
+}
+
+.nav nav a[aria-current="page"]:not(.nav-register)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 2px;
+    background: #c79b53;
+}
+
+.nav-register[aria-current="page"] {
+    background: #d8aa56;
+    color: var(--navy);
+}
+
+.page-banner {
+    background: #102b40;
+    color: #d8e3ed;
+    font-size: 14px;
+}
+
+.page-banner>.wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 19px;
+    padding-bottom: 19px;
+}
+
+.page-banner a {
+    color: #f3d39b;
+}
+
+.banner-date {
+    margin-left: auto;
+    letter-spacing: .04em;
+}
+
+.page-title {
+    font: 400 clamp(37px,4.3vw,58px)/1.12 Georgia,"Times New Roman",serif;
+    letter-spacing: -.035em;
+    margin: 0 0 20px;
+}
+
+.section-head .page-title {
+    margin: 0;
+    max-width: 750px;
+}
+
+.inner-page #venue {
+    min-height: 470px;
+}
+
+.inner-page #registration {
+    min-height: calc(100vh - 275px);
+}
+
+@media (max-width:710px) {
+    .page-banner>.wrap {
+        gap: 8px;
+        font-size: 13px;
+    }
+
+    .banner-date {
+        font-size: 12px;
+    }
+
+    .nav nav a[aria-current="page"]:not(.nav-register)::after {
+        display: none;
+    }
+
+    .inner-page #venue {
+        min-height: 0;
+    }
+
+}
+
+/* ========================================
+   CONFERENCE BRAND AND CONFIRMED VENUE
+========================================= */
+.header {
+    background: #fff;
+}
+
+.nav {
+    min-height: 112px;
+    gap: 32px;
+}
+
+.brand .conference-logo {
+    display: block;
+    width: 345px;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.brand {
+    flex-shrink: 0;
+}
+
+.hero h1 {
+    font-size: clamp(48px,5.5vw,82px);
+    line-height: 1.05;
+    max-width: 780px;
+}
+
+.hero h1 .edition {
+    font: 600 .46em/1.2 "Segoe UI",Arial,sans-serif;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: #e6bd77;
+}
+
+.hero-date small {
+    line-height: 1.5;
+}
+
+footer .footer-brand {
+    background: white;
+    border-radius: 4px;
+    padding: 6px 8px;
+}
+
+footer .footer-brand .conference-logo {
+    width: 270px;
+}
+
+/* ========================================
+   14. VENUE PAGE, MAP AND TRAVEL INFORMATION
+========================================= */
+.venue-intro {
+    padding-top: 66px;
+    padding-bottom: 78px;
+}
+
+.venue-top {
+    margin-bottom: 28px;
+}
+
+.venue-top .page-title {
+    font-size: clamp(44px,5.1vw,66px);
+    margin-bottom: 10px;
+}
+
+.venue-top .lead {
+    color: #647783;
+    margin-bottom: 0;
+}
+
+.venue-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 0;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.venue-photo {
+    margin: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #eee;
+}
+
+.venue-photo img {
+    width: 100%;
+    height: 100%;
+    min-height: 365px;
+    object-fit: cover;
+    flex: 1;
+}
+
+.venue-photo figcaption {
+    background: #edf0f2;
+    color: #445867;
+    padding: 9px 14px;
+    font-size: 13px;
+}
+
+.venue-photo a,.map-fallback a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.venue-details {
+    background: var(--navy);
+    color: white;
+    padding: 36px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.venue-details .eyebrow {
+    color: #e6bd77;
+}
+
+.venue-details h2,.map-section h2 {
+    font: 400 39px/1.15 Georgia,serif;
+    letter-spacing: -.035em;
+    margin: 0 0 16px;
+}
+
+.venue-details p {
+    color: #d5dfe8;
+}
+
+.venue-address {
+    padding: 15px 0;
+    border-top: 1px solid #ffffff33;
+    border-bottom: 1px solid #ffffff33;
+    margin: 8px 0 20px;
+}
+
+.venue-address strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #e6bd77;
+    font-size: 14px;
+}
+
+.venue-address address {
+    font-style: normal;
+    color: white;
+}
+
+.venue-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.venue-link {
+    font-size: 14px;
+    color: #e6bd77;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.map-section {
+    margin-top: 55px;
+}
+
+.map-section .section-head {
+    margin-bottom: 22px;
+}
+
+.map-section h2 {
+    margin: 0;
+}
+
+.map-section iframe {
+    display: block;
+    width: 100%;
+    height: 400px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: #edf0f2;
+}
+
+.map-fallback {
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.travel-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 24px;
+    border-top: 1px solid var(--line);
+    margin-top: 36px;
+    padding-top: 22px;
+}
+
+.travel-grid article h3 {
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.travel-grid article p {
+    font-size: 15px;
+    margin: 0;
+}
+
+html {
+    scroll-padding-top: 120px;
+}
+
+@media (max-width:1050px) {
+    .nav {
+        gap: 20px;
+    }
+
+    .brand .conference-logo {
+        width: 290px;
+    }
+
+    .nav nav {
+        gap: 18px;
+    }
+
+    .nav nav a {
+        font-size: 14px;
+    }
+
+}
+
+@media (max-width:840px) {
+    .nav {
+        min-height: 88px;
+    }
+
+    .brand .conference-logo {
+        width: 260px;
+    }
+
+    .header nav {
+        display: none;
+        position: absolute;
+        top: 88px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px 6% 24px;
+        box-shadow: 0 15px 18px #0002;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .header nav.open {
+        display: flex;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        justify-content: center;
+        background: none;
+        border: 0;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+    }
+
+    .menu span {
+        height: 2px;
+        width: 25px;
+        background: var(--navy);
+    }
+
+    .nav-register {
+        text-align: center;
+    }
+
+    .nav nav a[aria-current="page"]:not(.nav-register)::after {
+        display: none;
+    }
+
+    .venue-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .venue-photo img {
+        min-height: 260px;
+        max-height: 400px;
+    }
+
+    .venue-details {
+        padding: 28px;
+    }
+
+    .travel-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+}
+
+@media (max-width:480px) {
+    .brand .conference-logo {
+        width: 235px;
+    }
+
+    .nav {
+        gap: 8px;
+    }
+
+    .hero h1 {
+        font-size: clamp(39px,9.5vw,54px);
+    }
+
+    .hero .actions {
+        gap: 9px;
+    }
+
+    .hero .actions .btn {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+
+    .map-section iframe {
+        height: 330px;
+    }
+
+    .venue-intro {
+        padding-top: 42px;
+        padding-bottom: 50px;
+    }
+
+    .venue-details {
+        padding: 25px;
+    }
+
+    .venue-top .page-title {
+        font-size: 39px;
+    }
+
+    html {
+        scroll-padding-top: 90px;
+    }
+
+}
+
+/* ========================================
+   GIVE THE FULL NEW LOCKUP BREATHING ROOM IN THE MASTHEAD.
+========================================= */
+@media (min-width:1051px) {
+    .nav .conference-logo {
+        width: 305px;
+    }
+
+    .nav {
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+
+}
